@@ -1,0 +1,15 @@
+langgraph==1.2.25
+langchain-core==1.9.2
+langchain-openai==1.8.8
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+openai
+duckdb
+pandas
+numpy
+statsmodels
+sqlglot
+rank-bm25
+pydantic
+pytest
+pytest-asyncio
