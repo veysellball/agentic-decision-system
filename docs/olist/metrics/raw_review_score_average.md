@@ -1,0 +1,11 @@
+### Raw Review Score Average
+- **Tier:** Rejected (Unconditioned Average)
+- **Definition:** Unweighted arithmetic mean of customer review scores across all delivered or received orders.
+- **Formula:** `AVG(review_score)` across all reviewed orders.
+- **Grain:** order review, aggregated by month
+- **Direction:** higher is better
+- **Owner:** Customer Experience
+- **Why it was rejected as North Star:** Arithmetic averages hide multimodal distributions (bimodal 1-star vs 5-star polarization). An average of 4.1★ can easily mask a doubling of catastrophic 1-star reviews if 5-star volume grows. "Good Orders" cleanly thresholds at 4–5★ while conditioning explicitly on on-time delivery.
+- **Guardrail / counter-metric:** % 1-star reviews, On-time rate.
+- **Maturity:** final ~30 days post month end.
+- **Caveats:** Heavily biased by delivery punctuality (4.29★ on-time vs 2.27★ late).
