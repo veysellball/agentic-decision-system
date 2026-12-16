@@ -16,7 +16,10 @@ This repository is actively under development as the capstone **Project 8 (Miles
 
 ### Planned Deliverables & Milestones
 - [x] **Step 0:** Repository & modular project structure
-- [ ] **Data & Knowledge Base:** DuckDB warehouses for Olist (`~72 MB`) and M5 (`~670 MB`, 57M+ rows) + tuned LightGBM forecast exports (`as-of 2016-03-27`)
+- [x] **Data & Knowledge Base:** DuckDB warehouses for Olist (`~72 MB`) and M5 (`~670 MB`, 57M+ rows) + tuned LightGBM forecast exports (`as-of 2016-03-27`)
+- [x] **Evaluation set & pre-registered plan:** 45 investigation tasks (30 `dev` / 15 `test`), each gold number tied to its gold query; metrics, success rule and power analysis fixed in [`reports/eval_plan.md`](reports/eval_plan.md) before any model output
+- [x] **Olist tools:** guardrailed read-only SQL (`sqlglot`), knowledge-base search, and Olist analysis tools (KPIs, change decomposition, two-proportion test, late-delivery effect, review search) with a synthetic-fixture test suite
+- [ ] **M5 tools** (forecast lookup, sales-change decomposition)
 - [ ] **MCP Servers:** Two isolated Model Context Protocol servers (`olist` & `m5`) with least-privilege tool schemas, SQL guardrails, row caps, and timeouts
 - [ ] **LangGraph Architectures:**
   - `A0`: Hand-written single-loop baseline (carried over from Project 7)
@@ -26,6 +29,8 @@ This repository is actively under development as the capstone **Project 8 (Miles
 - [ ] **3-Level Agent Evaluation:** Tool → Trajectory → Outcome evaluation on 45 investigation tasks, calibrated LLM-as-judge (Cohen's $\kappa$), paired bootstrap / McNemar tests, and cost–accuracy Pareto analysis
 - [ ] **Security & Observability:** Red-team prompt injection suite in CI (OWASP LLM01/LLM06) + Langfuse tracing for node-level cost and latency
 - [ ] **Documentation:** Architecture Decision Records (ADRs), architecture diagram, and human-approved investigation demo
+
+> `scripts/check_gold.py` (gold-answer reconciliation) already imports the deterministic checks, the eval loader and the M5 tools; it runs once those modules land in the next steps. The tool tests run today: `python -m pytest`.
 
 ---
 
